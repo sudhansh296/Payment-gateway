@@ -11,7 +11,7 @@ A clean and modern UPI payment page built with HTML & CSS. Supports Google Pay, 
 
 ## 🚀 Live Demo
 
-[Click here to view](https://sudhansh296.github.io/Payment-gateway)
+[Click here to view](https://paymentgateway3.netlify.app)
 
 ## 🛠️ Tech Used
 

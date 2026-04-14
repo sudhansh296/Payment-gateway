@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Payment | CS Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 36px 28px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    color: #fff;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .logo {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 24px;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* Amount box */
+  .amount-box {
+    background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(139,92,246,0.25));
+    border: 1px solid rgba(139,92,246,0.4);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .amount-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+  .amount-value {
+    font-size: 38px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a78bfa, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .amount-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 12px;
+  }
+
+  /* Payment buttons */
+  .pay-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .pay-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .pay-btn:active { transform: translateY(0); opacity: 0.85; }
+  .pay-btn .btn-icon { font-size: 18px; }
+
+  .gpay   { background: linear-gradient(135deg, #4285f4, #1a73e8); color: #fff; }
+  .phonepe{ background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; }
+  .paytm  { background: linear-gradient(135deg, #00baf2, #0284c7); color: #fff; }
+  .upi    { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* QR section */
+  .qr-section {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .qr-wrapper {
+    display: inline-block;
+    background: #fff;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    margin-top: 12px;
+  }
+  .qr-wrapper img {
+    width: 180px;
+    height: 180px;
+    display: block;
+    border-radius: 8px;
+  }
+  .qr-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 10px;
+  }
+
+  /* Note */
+  .note {
+    background: rgba(234,179,8,0.1);
+    border: 1px solid rgba(234,179,8,0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+  .note-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Secure badge */
+  .secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1e1b4b;
+    border: 1px solid rgba(139,92,246,0.4);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">🎓</div>
+    <h1>SUDHANSHU KUMAR</h1>
+    <p>Secure Payment Gateway</p>
+  </div>
+
+  <!-- Amount -->
+  <div class="amount-box">
+    <div class="amount-label">Total Amount</div>
+    <div class="amount-value">₹99</div>
+    
+
+  <!-- Pay buttons -->
+  <div class="section-label">Choose Payment Method</div>
+  <div class="pay-buttons">
+    <button class="pay-btn gpay" onclick="pay('gpay')">
+      <span class="btn-icon">G</span> Google Pay
+    </button>
+    <button class="pay-btn phonepe" onclick="pay('phonepe')">
+      <span class="btn-icon">₱</span> PhonePe
+    </button>
+    <button class="pay-btn paytm" onclick="pay('paytm')">
+      <span class="btn-icon">P</span> Paytm
+    </button>
+    <button class="pay-btn upi" onclick="pay('upi')">
+      <span class="btn-icon">⚡</span> Any UPI
+    </button>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider">or scan QR code</div>
+
+  <!-- QR -->
+  <div class="qr-section">
+    <div class="section-label">Scan &amp; Pay</div>
+    <div class="qr-wrapper">
+      <img src="qr.jpeg" alt="UPI QR Code">
+    </div>
+    <div class="qr-hint">Open any UPI app and scan to pay instantly</div>
+  </div>
+
+  <!-- Note -->
+  <div class="note">
+    <span class="note-icon">📋</span>
+    After payment, please share your UTR number or screenshot for confirmation.
+  </div>
+
+  <!-- Secure badge -->
+  <div class="secure">🔒 256-bit encrypted &nbsp;·&nbsp; UPI Secured</div>
+
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">Opening payment app...</div>
+
+<script>
+  const upiBase = "upi://pay?pa=8252817021-4@ybl&pn=CS%20ACADEMY&am=99&cu=INR";
+
+  function pay(app) {
+    let url = upiBase;
+    if (app === "gpay")    url = "tez://upi/pay?pa=8252817021-4@ybl&pn=CS%20ACADEMY&am=99&cu=INR";
+    else if (app === "phonepe") url = "phonepe://pay?pa=8252817021-4@ybl&pn=CS%20ACADEMY&am=99&cu=INR";
+    else if (app === "paytm")   url = "paytmmp://pay?pa=8252817021-4@ybl&pn=CS%20ACADEMY&am=99&cu=INR";
+
+    showToast("Opening payment app...");
+    setTimeout(() => { window.location.href = url; }, 400);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
